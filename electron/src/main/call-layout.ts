@@ -61,7 +61,6 @@ function sendSuppression(window: BrowserWindow, suppressed: boolean): void {
 function sendSuppressionToTalks(suppressed: boolean): void {
   if (!talksWindow || talksWindow.isDestroyed()) return;
   sendSuppression(talksWindow, suppressed);
-  talksWindow.setAlwaysOnTop(suppressed);
 }
 
 function talksWindowBounds(fromWindow: BrowserWindow): Electron.Rectangle {
@@ -88,7 +87,6 @@ function openTalksWindow(fromWindow: BrowserWindow, path?: string | null): boole
     if (!isTalksAppUrl(current)) {
       loadAppUrl(talksWindow, url);
     }
-    if (active) talksWindow.setAlwaysOnTop(true);
     if (talksWindow.isMinimized()) talksWindow.restore();
     talksWindow.show();
     talksWindow.focus();
@@ -102,7 +100,6 @@ function openTalksWindow(fromWindow: BrowserWindow, path?: string | null): boole
     bounds,
     minWidth: Math.min(MIN_WINDOW_WIDTH, bounds.width),
     minHeight: Math.min(MIN_TALKS_WINDOW_HEIGHT, bounds.height),
-    alwaysOnTop: active !== null,
     callsSuppressed: active !== null,
     becomeMain: false,
   });
@@ -166,7 +163,6 @@ function openCallWindow(workspaceWindow: BrowserWindow, session: PendingCallSess
     bounds,
     minWidth: Math.min(MIN_CALL_WINDOW_WIDTH, bounds.width),
     minHeight: Math.min(MIN_CALL_WINDOW_HEIGHT, bounds.height),
-    alwaysOnTop: true,
     callsSuppressed: false,
     becomeMain: false,
   });
