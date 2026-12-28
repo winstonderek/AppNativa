@@ -200,7 +200,6 @@ export interface AppWindowInit {
   bounds?: Electron.Rectangle;
   minWidth?: number;
   minHeight?: number;
-  alwaysOnTop?: boolean;
   callsSuppressed?: boolean;
   /** Whether this window becomes the target of the tray and deep links. */
   becomeMain?: boolean;
@@ -236,7 +235,6 @@ export function createAppWindow(init: AppWindowInit = {}): BrowserWindow {
     ...bounds,
     minWidth: init.minWidth ?? MIN_WINDOW_WIDTH,
     minHeight: init.minHeight ?? MIN_WINDOW_HEIGHT,
-    alwaysOnTop: init.alwaysOnTop ?? false,
     show: false,
     title: windowTitle(),
     ...getPlatformWindowOptions(),
